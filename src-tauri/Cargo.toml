@@ -1,0 +1,24 @@
+[package]
+name = "alleycore"
+version = "0.1.0"
+description = "AlleyCore desktop application"
+authors = ["The Green Alley"]
+edition = "2024"
+
+[lib]
+name = "alleycore_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sysinfo = "0.35"
+tauri = { version = "2", features = [] }
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
