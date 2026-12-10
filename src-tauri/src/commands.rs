@@ -145,11 +145,29 @@ mod tests {
 
 #[tauri::command]
 pub async fn get_system_snapshot(
+    app: tauri::AppHandle,
     monitor: State<'_, SystemMonitor>,
 ) -> Result<SystemSnapshot, IpcError> {
     let monitor = monitor.inner().clone();
-    tokio::task::spawn_blocking(move || monitor.snapshot())
+    let snapshot = tokio::task::spawn_blocking(move || monitor.snapshot())
         .await
         .map_err(|_| IpcError::system_unavailable("System snapshot task failed."))?
-        .map_err(|error| IpcError::system_unavailable(error))
+        .map_err(|error| IpcError::system_unavailable(error))?;
+
+    let memory_percent = if snapshot.total_memory_bytes > 0 {
+        (snapshot.used_memory_bytes as f64 / snapshot.total_memory_bytes as f64) * 100.0
+    } else {
+        0.0
+    };
+
+    if snapshot.cpu_usage_percent >= 98.0 && memory_percent >= 95.0 {
+        tracing::error!(
+            cpu = snapshot.cpu_usage_percent,
+            memory_percent,
+            "Critical system overload detected; stopping AlleyCore"
+        );
+        app.exit(0);
+    }
+
+    Ok(snapshot)
 }
