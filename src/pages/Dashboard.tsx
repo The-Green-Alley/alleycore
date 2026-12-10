@@ -31,7 +31,11 @@ export function Dashboard() {
       const result = await applyFpsBoost(mode);
       setBoostResult(result);
     } catch (err) {
-      setError(String(err));
+      const message =
+        typeof err === "object" && err !== null && "message" in err
+          ? String((err as { message: unknown }).message)
+          : String(err);
+      setError(message);
     } finally {
       setBoostLoading(null);
     }
