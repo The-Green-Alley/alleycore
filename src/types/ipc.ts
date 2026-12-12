@@ -1,7 +1,4 @@
-export interface StatusRequest {
-  apiVersion: number;
-  clientName: string;
-}
+export type BoostMode = "light" | "balanced" | "high";
 
 export interface AppStatus {
   apiVersion: number;
@@ -20,6 +17,7 @@ export interface DiskSnapshot {
 export interface SystemSnapshot {
   cpuName: string;
   cpuUsagePercent: number;
+  cpuFrequencyMhz: number;
   logicalCpuCount: number;
   totalMemoryBytes: number;
   usedMemoryBytes: number;
@@ -27,18 +25,28 @@ export interface SystemSnapshot {
   operatingSystem: string;
   operatingSystemVersion: string;
   uptimeSeconds: number;
+  processCount: number;
+  isElevated: boolean;
   disks: DiskSnapshot[];
 }
-
-export interface IpcError {
-  code: string;
-  message: string;
-}
-
-export type BoostMode = "light" | "balanced" | "high";
 
 export interface BoostResult {
   mode: BoostMode;
   appliedActions: string[];
   warnings: string[];
+  freedRamMb: number;
+}
+
+export interface CleanResult {
+  freedMb: number;
+  itemsCleaned: number;
+  message: string;
+}
+
+export interface GameEntry {
+  id: string;
+  name: string;
+  exePath: string;
+  boostMode: BoostMode;
+  lastPlayed?: string;
 }

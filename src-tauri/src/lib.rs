@@ -11,7 +11,11 @@ pub fn run() -> Result<(), Box<dyn std::error::Error>> {
         .invoke_handler(tauri::generate_handler![
             commands::get_app_status,
             commands::get_system_snapshot,
-            commands::apply_fps_boost
+            commands::apply_fps_boost,
+            commands::clean_ram,
+            commands::clean_temp,
+            commands::relaunch_as_admin,
+            commands::launch_game
         ])
         .run(tauri::generate_context!())?;
 

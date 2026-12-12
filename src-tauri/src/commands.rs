@@ -2,7 +2,7 @@ use serde::{Deserialize, Serialize};
 use tauri::State;
 use thiserror::Error;
 
-use crate::optimizer::{self, BoostMode, BoostResult};
+use crate::optimizer::{self, BoostMode, BoostResult, CleanResult};
 use crate::system::{SystemMonitor, SystemSnapshot};
 
 const API_VERSION: u16 = 1;
@@ -80,6 +80,33 @@ pub fn get_app_status(request: StatusRequest) -> Result<AppStatus, IpcError> {
 pub fn apply_fps_boost(mode: BoostMode) -> BoostResult {
     tracing::info!(?mode, "Applying FPS boost profile");
     optimizer::apply_fps_boost(mode)
+}
+
+#[tauri::command]
+pub fn clean_ram() -> CleanResult {
+    tracing::info!("Cleaning RAM working sets");
+    optimizer::clean_ram_working_sets()
+}
+
+#[tauri::command]
+pub fn clean_temp() -> CleanResult {
+    tracing::info!("Cleaning temporary files");
+    optimizer::clean_temp_files()
+}
+
+#[tauri::command]
+pub fn relaunch_as_admin() -> Result<(), IpcError> {
+    tracing::info!("Relaunching as administrator");
+    optimizer::relaunch_as_admin().map_err(IpcError::system_unavailable)
+}
+
+#[tauri::command]
+pub fn launch_game(
+    exe_path: String,
+    boost_mode: Option<BoostMode>,
+) -> Result<Option<BoostResult>, IpcError> {
+    tracing::info!(exe_path, ?boost_mode, "Launching game");
+    optimizer::launch_game(&exe_path, boost_mode).map_err(IpcError::invalid_request)
 }
 
 #[cfg(test)]
