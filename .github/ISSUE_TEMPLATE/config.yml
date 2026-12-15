@@ -1,0 +1,17 @@
+blank_issues_enabled: true
+contact_links:
+  - name: The Green Alley Community
+    url: https://discord.gg/VmM4B6rm8c
+    about: Join our Discord community.
+
+  - name: Documentation Website
+    url: https://the-green-alley.github.io/docs-platforms/
+    about: Visit the official documentation.
+
+  - name: GitHub Organization
+    url: https://github.com/The-Green-Alley
+    about: Visit our GitHub organization.
+
+  - name: Website
+    url: https://tgadiscord.vercel.app/
+    about: Visit our official website.
